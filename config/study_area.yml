@@ -1,0 +1,20 @@
+country: "Nigeria"
+state_or_region: "Ondo State"
+study_area_name: "Akure peri-urban area"
+boundary_file_path: "data/raw/boundaries/study_area.gpkg"
+target_projected_crs: "EPSG:32631"
+supported_boundary_formats: [".shp", ".gpkg", ".geojson", ".json"]
+
+administrative_context:
+  state: "Ondo State"
+  country: "Nigeria"
+  intersecting_lgas:
+    - "Akure South"
+    - "Akure North"
+    - "Ifedore"
+    - "Idanre"
+
+notes: >
+  Replace boundary_file_path with a GeoPackage, Shapefile, or GeoJSON boundary for the Akure
+  peri-urban study area or any later replacement study area. Scripts must not hard-code study
+  area geometry.

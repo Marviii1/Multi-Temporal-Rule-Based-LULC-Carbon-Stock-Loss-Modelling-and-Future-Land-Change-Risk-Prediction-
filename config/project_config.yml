@@ -1,0 +1,53 @@
+project:
+  name: "LandChange Carbon Intelligence"
+  title: "Multi-Temporal Rule-Based LULC Change Detection, Carbon Stock Loss Modelling, Future Land-Change Risk Prediction, and REDD+/Sustainable Land-Use Decision Support System"
+  version: "0.1.0"
+
+spatial:
+  crs: "EPSG:4326"
+  target_projected_crs: "EPSG:32631"
+  raster_resolution_m: 30
+  nodata_float: -9999.0
+  nodata_int: 0
+
+study_area:
+  config_path: "config/study_area.yml"
+  boundary_path: "data/raw/boundaries/study_area.gpkg"
+
+epochs:
+  selected_years: [2002, 2015, 2025]
+  composite_months: [11, 12, 1, 2, 3]
+
+classification:
+  method: "rule_based"
+  rule_config_path: "config/rule_based_classification.yml"
+  validation_samples_path: "data/interim/training_samples/validation_samples.gpkg"
+  output_dir: "data/processed/lulc"
+  audit_dir: "outputs/tables/rule_audits"
+
+imagery:
+  composite_dir: "data/interim/composites"
+  indices_dir: "data/interim/indices"
+  expected_composite_pattern: "{year}_composite.tif"
+  expected_indices_pattern: "{year}_indices.tif"
+
+change_detection:
+  periods:
+    - [2002, 2015]
+    - [2015, 2025]
+    - [2002, 2025]
+
+paths:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  outputs: "outputs"
+  models: "models"
+  logs: "outputs/reports/logs"
+
+random_seed: 42
+
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_file: "outputs/reports/logs/project.log"

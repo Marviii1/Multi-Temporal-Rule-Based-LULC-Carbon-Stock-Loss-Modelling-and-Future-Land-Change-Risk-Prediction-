@@ -1,0 +1,57 @@
+schema_name: "Akure harmonised six-class LULC schema"
+nodata_id: 0
+unclassified_id: 255
+classes:
+  - id: 1
+    name: forest
+    display_name: "Forest"
+    color: "#1B5E20"
+    carbon_coefficient_key: forest
+    flags: {forest: true, vegetation: true, built_up: false, water: false, wetland: false, other: false}
+  - id: 2
+    name: cropland
+    display_name: "Cropland"
+    color: "#D9A441"
+    carbon_coefficient_key: cropland
+    flags: {forest: false, vegetation: true, built_up: false, water: false, wetland: false, other: false}
+  - id: 3
+    name: built_up
+    display_name: "Built-up"
+    color: "#B22222"
+    carbon_coefficient_key: built_up
+    flags: {forest: false, vegetation: false, built_up: true, water: false, wetland: false, other: false}
+  - id: 4
+    name: bare_land
+    display_name: "Bare land"
+    color: "#C2B280"
+    carbon_coefficient_key: bare_land
+    flags: {forest: false, vegetation: false, built_up: false, water: false, wetland: false, other: true}
+  - id: 5
+    name: wetland
+    display_name: "Wetland"
+    color: "#4DB6AC"
+    carbon_coefficient_key: wetland
+    flags: {forest: false, vegetation: true, built_up: false, water: false, wetland: true, other: false}
+  - id: 6
+    name: water
+    display_name: "Water"
+    color: "#1E88E5"
+    carbon_coefficient_key: water
+    flags: {forest: false, vegetation: false, built_up: false, water: true, wetland: false, other: false}
+
+priority_order:
+  - water
+  - wetland
+  - built_up
+  - bare_land
+  - forest
+  - cropland
+  - unclassified
+
+major_transitions:
+  - {from: forest, to: cropland, label: "Forest to Cropland"}
+  - {from: forest, to: built_up, label: "Forest to Built-up"}
+  - {from: cropland, to: built_up, label: "Cropland to Built-up"}
+  - {from: wetland, to: built_up, label: "Wetland to Built-up"}
+  - {from: wetland, to: cropland, label: "Wetland to Cropland"}
+  - {from_group: vegetation, to: bare_land, label: "Vegetation to Bare land"}

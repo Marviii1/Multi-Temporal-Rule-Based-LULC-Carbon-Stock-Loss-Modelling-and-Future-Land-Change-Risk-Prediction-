@@ -1,0 +1,32 @@
+business_as_usual:
+  description: "Project future risk using observed transition tendencies and current driver pressure."
+  risk_multiplier: 1.0
+
+conservation_intervention:
+  description: "Reduce risk within protected areas, conservation buffers, and high-carbon forest zones."
+  protected_area_risk_multiplier: 0.45
+  forest_core_risk_multiplier: 0.60
+
+road_expansion:
+  description: "Increase development pressure near planned or hypothetical road corridors."
+  road_buffer_m: 5000
+  risk_multiplier_within_buffer: 1.35
+
+priority_mapping_weights:
+  redd_conservation:
+    carbon_stock: 0.35
+    deforestation_risk: 0.30
+    forest_integrity: 0.20
+    protected_area_gap: 0.15
+  reforestation:
+    carbon_loss: 0.30
+    degraded_land: 0.25
+    connectivity: 0.20
+    low_built_up_pressure: 0.15
+    slope_suitability: 0.10
+  sustainable_landuse_control:
+    built_up_expansion_risk: 0.35
+    cropland_pressure: 0.20
+    distance_to_roads_pressure: 0.20
+    remaining_vegetation: 0.15
+    planning_gap: 0.10

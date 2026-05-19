@@ -1,0 +1,23 @@
+[project]
+name = "landchange-carbon-risk-intelligence"
+version = "0.1.0"
+description = "Multi-temporal LULC transition, carbon loss, future land-change risk, and REDD+ decision-support scaffold."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]

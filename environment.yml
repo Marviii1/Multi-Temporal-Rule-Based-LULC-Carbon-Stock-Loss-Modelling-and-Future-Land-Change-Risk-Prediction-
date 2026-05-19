@@ -1,0 +1,27 @@
+# This file is optional. The user already has an existing gis_env environment and does not need to create a new environment.
+name: gis_env
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy
+  - pandas
+  - geopandas
+  - rasterio
+  - shapely
+  - pyproj
+  - fiona
+  - scikit-learn
+  - joblib
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - pytest
+  - streamlit
+  - contextily
+  - libpysal
+  - esda
+  - splot
+  - statsmodels
+  - mgwr
+  - xgboost

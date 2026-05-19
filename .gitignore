@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# GIS data and generated outputs
+data/raw/**
+data/interim/**
+data/processed/**
+outputs/**
+models/**
+*.tif
+*.tiff
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.geojson
+*.vrt
+*.aux.xml
+
+# Keep directory placeholders
+!data/**/.gitkeep
+!outputs/**/.gitkeep
+!models/**/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

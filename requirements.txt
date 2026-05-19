@@ -1,0 +1,22 @@
+# Documentation only. Do not install unless the user explicitly asks.
+numpy
+pandas
+geopandas
+rasterio
+shapely
+pyproj
+fiona
+scikit-learn
+joblib
+matplotlib
+seaborn
+PyYAML
+pytest
+streamlit
+contextily
+libpysal
+esda
+splot
+statsmodels
+mgwr
+xgboost

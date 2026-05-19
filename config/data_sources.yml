@@ -1,0 +1,44 @@
+expected_datasets:
+  study_area_boundary:
+    location: "data/raw/boundaries/study_area.gpkg"
+    accepted_formats: ["GeoPackage", "Shapefile", "GeoJSON"]
+    possible_sources: ["User-supplied administrative boundary", "GADM", "Humanitarian Data Exchange"]
+    notes: "Manual download or local GIS export recommended."
+  landsat:
+    location: "data/raw/landsat/"
+    possible_sources: ["USGS EarthExplorer", "Google Earth Engine"]
+    notes: "Use surface reflectance where possible. Handle Landsat 7 SLC-off gaps carefully."
+  sentinel2:
+    location: "data/raw/sentinel2/"
+    possible_sources: ["Copernicus Browser", "Google Earth Engine"]
+    notes: "Use Level-2A surface reflectance when available."
+  roads:
+    location: "data/raw/roads/"
+    possible_sources: ["OpenStreetMap", "Geofabrik", "national road datasets"]
+  settlements:
+    location: "data/raw/settlements/"
+    possible_sources: ["OpenStreetMap", "GHSL", "national settlement datasets"]
+  population:
+    location: "data/raw/population/"
+    possible_sources: ["WorldPop", "LandScan", "GPW"]
+  dem:
+    location: "data/raw/dem/"
+    possible_sources: ["SRTM", "Copernicus DEM", "ASTER GDEM"]
+  rainfall:
+    location: "data/raw/rainfall/"
+    possible_sources: ["CHIRPS", "ERA5-Land"]
+    notes: "Optional driver layer."
+  protected_areas:
+    location: "data/raw/protected_areas/"
+    possible_sources: ["WDPA", "national protected area agencies"]
+  hansen_gfc:
+    location: "data/raw/hansen_gfc/"
+    possible_sources: ["Hansen Global Forest Change"]
+  ghsl:
+    location: "data/raw/ghsl/"
+    possible_sources: ["Global Human Settlement Layer"]
+
+gee_exports:
+  manual_first: true
+  epochs: [2002, 2015, 2025]
+  notes: "The GEE download script is a safe stub until the user supplies credentials, assets, and export choices."

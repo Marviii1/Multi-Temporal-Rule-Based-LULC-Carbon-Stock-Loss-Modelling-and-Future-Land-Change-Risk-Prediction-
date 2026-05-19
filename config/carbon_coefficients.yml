@@ -1,0 +1,16 @@
+units: "Mg C per hectare"
+carbon_fraction: 0.47
+co2_conversion_factor: 3.6666666667  # 44/12
+
+carbon_density:
+  forest: 140.0
+  cropland: 18.0
+  built_up: 2.0
+  bare_land: 1.0
+  wetland: 95.0
+  water: 0.0
+
+notes:
+  - "Starter values are approximate IPCC Tier 1 style assumptions for demonstration."
+  - "Use local biomass, soil carbon, and peer-reviewed regional literature for serious research."
+  - "Document whether coefficients represent aboveground biomass carbon, total biomass carbon, or ecosystem carbon."

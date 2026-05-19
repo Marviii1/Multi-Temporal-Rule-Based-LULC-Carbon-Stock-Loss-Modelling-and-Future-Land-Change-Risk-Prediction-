@@ -1,0 +1,70 @@
+description: "Configurable spectral-index threshold rules for harmonised LULC classification."
+index_band_order: [NDVI, EVI, NBR, NDWI, MNDWI, NDBI, BSI, SAVI]
+unclassified_id: 255
+nodata_id: 0
+
+class_ids:
+  forest: 1
+  cropland: 2
+  built_up: 3
+  bare_land: 4
+  wetland: 5
+  water: 6
+
+priority_order:
+  - water
+  - wetland
+  - built_up
+  - bare_land
+  - forest
+  - cropland
+
+default_rules:
+  water:
+    all:
+      - {index: MNDWI, op: ">", value: 0.25}
+      - {index: NDVI, op: "<", value: 0.20}
+      - {index: NDBI, op: "<", value: 0.00}
+  wetland:
+    all:
+      - {index: MNDWI, op: ">", value: 0.05}
+      - {index: NDVI, op: ">=", value: 0.30}
+      - {index: NDVI, op: "<=", value: 0.70}
+  built_up:
+    all:
+      - {index: NDBI, op: ">", value: 0.10}
+      - {index: NDVI, op: "<", value: 0.35}
+      - {index: MNDWI, op: "<", value: 0.00}
+  bare_land:
+    all:
+      - {index: BSI, op: ">", value: 0.20}
+      - {index: NDVI, op: "<", value: 0.30}
+      - {index: MNDWI, op: "<", value: 0.00}
+  forest:
+    all:
+      - {index: NDVI, op: ">", value: 0.60}
+      - {index: NBR, op: ">", value: 0.35}
+      - {index: BSI, op: "<", value: 0.10}
+  cropland:
+    all:
+      - {index: NDVI, op: ">=", value: 0.30}
+      - {index: NDVI, op: "<=", value: 0.60}
+      - {index: BSI, op: ">=", value: 0.00}
+      - {index: BSI, op: "<=", value: 0.25}
+      - {index: MNDWI, op: "<", value: 0.10}
+
+epoch_overrides:
+  2002: {}
+  2015: {}
+  2025: {}
+
+calibration:
+  enabled: false
+  notes:
+    - "Starter thresholds must be calibrated against local reference samples, visual interpretation, and seasonality."
+    - "Use epoch_overrides for sensor, seasonal, or study-area-specific adjustment."
+
+audit:
+  report_conflicts: true
+  report_unclassified: true
+  output_dir: "outputs/tables/rule_audits"
